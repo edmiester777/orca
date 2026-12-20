@@ -1,4 +1,5 @@
 import * as z from 'zod'
+import { MEDIA_PREVIEW_MAX_BYTES } from '../../../../src/shared/file-preview/media-mime-types'
 import { translate } from '../../i18n/mobile-i18n'
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../../transport/rpc/rpc-operation-result-reader'
@@ -11,7 +12,7 @@ import { decodeCanonicalBase64Bytes } from '../../transport/encryption/base64-by
 import { pairedE2EENativeCodec } from '../../transport/encryption/paired-e2ee-native-codec'
 
 export const MOBILE_MEDIA_CHUNK_BYTES = 384 * 1024
-export const MOBILE_MEDIA_MAX_BYTES = 256 * 1024 * 1024
+export const MOBILE_MEDIA_MAX_BYTES = MEDIA_PREVIEW_MAX_BYTES
 
 const mediaStatSchema = z.looseObject({
   size: z.number().int().nonnegative(),
